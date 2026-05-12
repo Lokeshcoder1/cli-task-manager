@@ -103,6 +103,7 @@ class FileStorage:
 
 
 if __name__ == "__main__":
+    version='1.1.0'
     storage=FileStorage('tasks.json')
     loaded_tasks=storage.load()
     tm=TaskManager(loaded_tasks)
@@ -115,9 +116,9 @@ if __name__ == "__main__":
     print("\n         Welcome To Task Manager\n")
 
     while True:
-        print("1.To display all your Tasks\n2.To display only pending Tasks\n3.To add a Task\n4.To mark down the completed Tasks\n5.To remove task\n6.To exit")
+        print("1.To display all your Tasks\n2.To display only pending Tasks\n3.To add a Task\n4.To mark down the completed Tasks\n5.To remove task\n6.To exit\n7.To print version of the task manager")
         command=int(input("Enter the option no : "))
-        if command <=0 or command>6:
+        if command <=0 or command>7:
             print("Enter valid options from the above ")
         else:
             if command==1:
@@ -145,6 +146,8 @@ if __name__ == "__main__":
                 else:
                     tm.remove_task(idx)
                     storage.save(tm)
+            elif command==7:
+                print(f"version : {version}")
             elif command==6:
                 storage.save(tm)
                 break
